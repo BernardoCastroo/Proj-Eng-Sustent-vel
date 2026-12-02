@@ -3,54 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoWatt - Calculadora de Energia</title>
+    <title>EcoWatt — Consumo Consciente de Energia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Cabeçalho moderno e limpo -->
     <header class="cabecalho">
-        <h1 class="logo">EcoWatt</h1>
+        <div class="container header-inner">
+            <a href="index.html" class="marca">
+                <span class="marca-icone">EW</span>
+                <span class="logo">EcoWatt</span>
+            </a>
+            <nav class="nav-principal">
+                <a href="index.html" class="nav-link ativo">Início</a>
+                <a href="calculadora.html" class="btn-nav">Abrir Calculadora</a>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="hero-texto">
-                <h2>Calculadora de Consumo de Energia Residencial</h2>
-                <p class="subtitulo">
-                    Assuma o controle da sua conta de luz. O EcoWatt ajuda você a identificar os maiores consumidores de energia da sua casa e a encontrar oportunidades para um uso mais eficiente.
-                </p>
-                <a href="calculadora.html" class="btn-comecar">Começar Simulação</a>
+        <!-- Hero em duas colunas com visual moderno -->
+        <section class="hero-moderno">
+            <div class="container hero-grid">
+                <div class="hero-conteudo">
+                    <span class="tag-ods">ODS 7 e ODS 12 — Eficiência Energética</span>
+                    <h1>Descubra quanto cada aparelho pesa na sua conta de luz.</h1>
+                    <p class="hero-descricao">
+                        Assim como calculamos nossa pegada ecológica, o <strong>EcoWatt</strong> traduz o gasto elétrico dos seus eletrodomésticos em kWh, reais e equivalência de <em>casas ideais</em> de forma simples e visual.
+                    </p>
+                    <div class="hero-acoes">
+                        <a href="calculadora.html" class="btn-primario">Começar Simulação</a>
+                        <a href="#como-funciona" class="btn-secundario">Entender como funciona</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="moldura-imagem">
+                        <img src="img/Imagem_Inicio.jpeg" alt="Consumo inteligente e sustentável de energia">
+                        <div class="card-flutuante">
+                            <span class="flutuante-titulo">Meta de referência</span>
+                            <strong>150 kWh / pessoa</strong>
+                            <small>Base para comparação de consumo consciente</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="conscientizacao container">
-            <h2 class="titulo-secao">Por que devemos nos conscientizar?</h2>
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>Impacto Econômico</h3>
-                    <p>Ao entender quanto cada aparelho consome, você toma decisões mais inteligentes. Reduzir o desperdício não só otimiza o uso da energia, mas também diminui os gastos financeiros no fim do mês.</p>
+        <section id="como-funciona" class="passos-secao container">
+            <div class="secao-cabecalho">
+                <span class="sub-tag">Simples e rápido</span>
+                <h2>Como usar o EcoWatt em 3 passos</h2>
+            </div>
+            <div class="passos-grid">
+                <div class="passo-card">
+                    <div class="passo-numero">1</div>
+                    <h3>Configure sua casa</h3>
+                    <p>Informe quantas pessoas moram na residência e, se desejar, o valor da tarifa da sua conta de luz.</p>
                 </div>
-                <div class="card">
-                    <h3>Sustentabilidade (ODS 12)</h3>
-                    <p>O consumo responsável preserva os recursos naturais do nosso planeta. Mudar pequenos hábitos de uso prolonga a vida útil dos equipamentos e apoia padrões de consumo mais sustentáveis.</p>
+                <div class="passo-card">
+                    <div class="passo-numero">2</div>
+                    <h3>Adicione os aparelhos</h3>
+                    <p>Use nossos atalhos prontos ou digite a potência (W), tempo diário e dias de uso no mês.</p>
                 </div>
-                <div class="card">
-                    <h3>Eficiência Energética (ODS 7)</h3>
-                    <p>Buscar a eficiência energética significa fazer mais gastando menos. Isso contribui para uma rede elétrica mais limpa, acessível e menos sobrecarregada para toda a comunidade.</p>
+                <div class="passo-card">
+                    <div class="passo-numero">3</div>
+                    <h3>Veja o ranking e a meta</h3>
+                    <p>Identifique os maiores vilões do consumo e compare seu gasto com o padrão de casas ideais.</p>
                 </div>
             </div>
         </section>
 
-        <section class="aviso-tecnico container">
-            <div class="caixa-aviso">
-                <strong>Atenção às Estimativas:</strong> Os resultados apresentados na calculadora são estimativas. A potência nominal pode diferir da potência média durante o uso. Aparelhos com ciclos de funcionamento (como geladeiras) podem ter o consumo superestimado se calculados por 24 horas contínuas.
+        <section class="conscientizacao-secao">
+            <div class="container">
+                <div class="secao-cabecalho">
+                    <span class="sub-tag">Por que isso importa?</span>
+                    <h2>Energia consciente no dia a dia</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="card-info">
+                        <div class="card-icone verde">R$</div>
+                        <h3>Impacto no Orçamento</h3>
+                        <p>Muitas famílias conhecem o valor final da fatura, mas não sabem qual equipamento mais pesa. Visualizar o gasto por aparelho ajuda a cortar desperdícios reais.</p>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-icone azul">12</div>
+                        <h3>Consumo Responsável (ODS 12)</h3>
+                        <p>Pequenas mudanças de hábito  como reduzir alguns minutos no chuveiro elétrico ou evitar aparelhos em stand-by reduzem a pressão sobre recursos naturais.</p>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-icone ambar">7</div>
+                        <h3>Eficiência Energética (ODS 7)</h3>
+                        <p>Usar energia com inteligência significa manter o conforto da residência gastando menos quilowatts-hora e contribuindo para uma rede elétrica mais sustentável.</p>
+                    </div>
+                </div>
+
+                <div class="caixa-aviso">
+                    <div class="aviso-icone">i</div>
+                    <div>
+                        <strong>Nota sobre estimativas:</strong> Os valores exibidos pela calculadora são estimativas baseadas na potência informada e no tempo de uso. Equipamentos com ciclos térmicos (como geladeiras e freezers) não operam na potência máxima durante 24h contínuas, e fontes de computador variam conforme a carga de uso.
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
-        <div class="container">
-            <p>Projeto de Extensão - Engenharia de Computação | PUC-Campinas</p>
-            <p>&copy; 2026 EcoWatt. Desenvolvido para promover o consumo consciente.</p>
+        <div class="container rodape-inner">
+            <div>
+                <strong>EcoWatt</strong> — Projeto de Extensão em Engenharia da Computação
+            </div>
+            <div>
+                PUC-Campinas • Campinas, SP • 2026
+            </div>
         </div>
     </footer>
 

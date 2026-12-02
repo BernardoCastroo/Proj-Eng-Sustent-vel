@@ -3,107 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoWatt - Calculadora</title>
+    <title>EcoWatt — Simulador de Consumo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="cabecalho">
-        <a href="index.html" style="text-decoration: none;">
-            <h1 class="logo">EcoWatt</h1>
-        </a>
+        <div class="container header-inner">
+            <a href="index.html" class="marca">
+                <span class="marca-icone">EW</span>
+                <span class="logo">EcoWatt</span>
+            </a>
+            <nav class="nav-principal">
+                <a href="index.html" class="nav-link">← Voltar ao Início</a>
+            </nav>
+        </div>
     </header>
 
     <main class="container page-calculadora">
+        <div class="topo-simulador">
+            <h1>Simulador de Consumo Residencial</h1>
+            <p>Adicione os equipamentos da residência, configure sua geração própria e acompanhe suas metas.</p>
+        </div>
+
         <div class="grid-calculadora">
-            
-            <!-- Coluna Esquerda: Formulário de Entrada -->
-            <section class="painel-formulario">
-                <h2>Adicionar Equipamento</h2>
+            <section class="painel-card">
+                <div class="painel-titulo">
+                    <span class="etapa-tag">Etapa 1</span>
+                    <h2>Cadastrar Equipamentos</h2>
+                </div>
+
+                <div class="atalhos-box">
+                    <span class="atalhos-label">Preenchimento rápido (valores médios de referência):</span>
+                    <div class="atalhos-lista">
+                        <button type="button" class="chip-atalho" onclick="preencherAtalho('Chuveiro Elétrico', 5500, 0.5, 30)">Chuveiro</button>
+                        <button type="button" class="chip-atalho" onclick="preencherAtalho('Geladeira Frost Free', 150, 24, 30)">Geladeira</button>
+                        <button type="button" class="chip-atalho" onclick="preencherAtalho('Ar-Condicionado 9000 BTU', 900, 6, 20)">Ar-Condicionado</button>
+                        <button type="button" class="chip-atalho" onclick="preencherAtalho('TV LED 50&quot;', 120, 4, 30)">TV LED</button>
+                        <button type="button" class="chip-atalho" onclick="preencherAtalho('Micro-ondas', 1200, 0.2, 30)">Micro-ondas</button>
+                        <button type="button" class="chip-atalho" onclick="preencherAtalho('Computador / Notebook', 180, 5, 25)">Computador</button>
+                    </div>
+                </div>
+
                 <form id="form-equipamento">
                     <div class="campo">
-                        <label for="nome">Nome do equipamento:</label>
-                        <input type="text" id="nome" required placeholder="Ex: Geladeira, Chuveiro">
+                        <label for="nome">Nome do equipamento</label>
+                        <input type="text" id="nome" required placeholder="Ex: Geladeira, Chuveiro, Lâmpada LED">
                     </div>
-                    
+
                     <div class="linha-dupla">
                         <div class="campo">
-                            <label for="potencia">Potência (W):</label>
-                            <input type="number" id="potencia" min="1" required placeholder="Ex: 500">
+                            <label for="potencia">Potência (Watts)</label>
+                            <input type="number" id="potencia" min="1" step="any" required placeholder="Ex: 500">
                         </div>
                         <div class="campo">
-                            <label for="quantidade">Quantidade:</label>
+                            <label for="quantidade">Quantidade</label>
                             <input type="number" id="quantidade" min="1" required value="1">
                         </div>
                     </div>
-                    
+
                     <div class="linha-dupla">
                         <div class="campo">
-                            <label for="horas">Tempo de uso (h/dia):</label>
-                            <input type="number" id="horas" min="0" max="24" step="0.1" required placeholder="Ex: 0.5 (meia hora)">
+                            <label for="horas">Uso diário (horas/dia)</label>
+                            <input type="number" id="horas" min="0" max="24" step="0.1" required placeholder="Ex: 0.5 = 30 min">
                         </div>
                         <div class="campo">
-                            <label for="dias">Dias de uso no mês:</label>
-                            <input type="number" id="dias" min="0" max="31" required placeholder="0 a 31">
+                            <label for="dias">Dias no mês</label>
+                            <input type="number" id="dias" min="0" max="31" required value="30" placeholder="0 a 31">
                         </div>
                     </div>
-                    
-                    <button type="submit" class="btn-comecar" style="width: 100%; margin-top: 10px;">Adicionar à Lista</button>
+
+                    <button type="submit" class="btn-primario btn-full">+ Adicionar Equipamento</button>
                 </form>
             </section>
 
-            <!-- Coluna Direita: Resultados e Ranking -->
-            <section class="painel-resultados">
-                <h2>Resumo do Consumo</h2>
+            <section class="painel-card">
+                <div class="painel-titulo">
+                    <span class="etapa-tag">Etapa 2</span>
+                    <h2>Diagnóstico e Planejamento</h2>
+                </div>
 
-                <!-- Dashboard de Configurações Globais -->
-                <div class="dashboard-meta">
-                    <div class="meta-header">
-                        <div class="config-item">
-                            <label for="num-pessoas">Moradores:</label>
+                <div class="secao-interna">
+                    <h3 class="subtitulo-bloco">Parâmetros da Residência</h3>
+                    <div class="config-grid">
+                        <div class="config-box">
+                            <label for="num-pessoas">Moradores na casa</label>
                             <input type="number" id="num-pessoas" min="1" value="2">
                         </div>
-                        <div class="config-item">
-                            <label for="tarifa">Tarifa (R$/kWh):</label>
-                            <input type="number" id="tarifa" min="0" step="0.01" placeholder="Ex: 0.90">
+                        <div class="config-box">
+                            <label for="tarifa">Tarifa (R$/kWh)</label>
+                            <input type="number" id="tarifa" min="0" step="0.01" placeholder="Opcional (ex: 0.90)">
+                        </div>
+                        <div class="config-box">
+                            <label for="geracao-propria">Geração própria / Solar (kWh/mês)</label>
+                            <input type="number" id="geracao-propria" min="0" step="any" placeholder="Opcional (ex: 200)">
+                        </div>
+                        <div class="config-box">
+                            <label for="meta-pessoal">Meta pessoal (kWh/mês)</label>
+                            <input type="number" id="meta-pessoal" min="1" step="any" placeholder="Opcional (ex: 250)">
                         </div>
                     </div>
-                    
-                    <div class="meta-status">
-                        <div class="meta-info">
-                            <!-- O valor inicial reflete 2 moradores x 150 = 300 -->
-                            <p>Consumo Ideal: <strong id="valor-meta">300</strong> kWh/mês</p>
-                            <p id="texto-casas-ideais" class="texto-casas">Você consome o equivalente a <strong>0.0</strong> casas ideais.</p>
+                </div>
+
+                <div class="secao-interna">
+                    <h3 class="subtitulo-bloco">Balanço Mensal</h3>
+                    <div class="resumo-destaque">
+                        <div class="resumo-numeros">
+                            <div>
+                                <span class="resumo-label" id="label-consumo-principal">Consumo Mensal Estimado</span>
+                                <div class="resumo-valor"><span id="total-kwh">0.00</span> <small>kWh</small></div>
+                            </div>
+                            <div id="bloco-custo" class="resumo-custo" style="display: none;">
+                                <span class="resumo-label">Custo Estimado</span>
+                                <div class="custo-valor" id="total-custo">R$ 0,00</div>
+                            </div>
                         </div>
-                        <div id="badge-status" class="badge-status verde">Dentro do ideal</div>
+
+                        <div id="detalhe-geracao" class="detalhe-geracao" style="display: none;">
+                            <span>Aparelhos: <strong id="consumo-bruto-txt">0.00 kWh</strong></span>
+                            <span>Geração própria: <strong id="geracao-txt">-0.00 kWh</strong></span>
+                            <span id="credito-solar-txt" style="display: none;">Crédito excedente: <strong>0.00 kWh</strong></span>
+                        </div>
                     </div>
-                    
-                    <div class="fundo-barra">
-                        <div class="preenchimento-barra" id="barra-progresso"></div>
+                </div>
+
+                <div class="secao-interna">
+                    <h3 class="subtitulo-bloco">Indicadores e Metas</h3>
+
+                    <div class="card-indicador">
+                        <div class="indicador-topo">
+                            <div>
+                                <span class="indicador-titulo">Padrão de Referência (<strong id="valor-meta">300</strong> kWh/mês)</span>
+                                <p id="texto-casas-ideais" class="indicador-descricao">Você consome o equivalente a <strong>0.0</strong> casas ideais.</p>
+                            </div>
+                            <span id="badge-status" class="badge-status verde">Dentro do ideal</span>
+                        </div>
+                        <div class="fundo-barra">
+                            <div class="preenchimento-barra" id="barra-progresso"></div>
+                        </div>
+                    </div>
+
+                    <div id="painel-meta-pessoal" class="card-indicador meta-pessoal-card" style="display: none;">
+                        <div class="indicador-topo">
+                            <div>
+                                <span class="indicador-titulo">Sua Meta Pessoal (<strong id="meta-pessoal-valor">0</strong> kWh/mês)</span>
+                                <p id="meta-pessoal-status" class="indicador-descricao"></p>
+                            </div>
+                            <span id="badge-meta-pessoal" class="badge-status verde">Meta atingida</span>
+                        </div>
+
+                        <div id="box-sugestoes" class="box-sugestoes" style="display: none;">
+                            <h4>Caminhos recomendados para atingir a meta:</h4>
+                            <div id="lista-sugestoes" class="grid-sugestoes"></div>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="card-total">
-                    <h3><span id="total-kwh">0.00</span> kWh</h3>
-                    <p>Total Mensal Estimado</p>
-                    <p id="total-custo" class="texto-destaque" style="display: none;">Custo Aproximado: R$ 0,00</p>
-                </div>
-                
-                <div class="lista-header">
-                    <h3>Ranking de Aparelhos Cadastrados</h3>
-                </div>
-                
-                <div class="lista-equipamentos" id="lista-equipamentos">
-                    <p class="mensagem-vazia">Nenhum equipamento cadastrado ainda.</p>
+
+                <div class="secao-interna sem-borda">
+                    <div class="ranking-cabecalho">
+                        <h3 class="subtitulo-bloco sem-margem">Ranking por Consumo</h3>
+                        <button type="button" id="btn-limpar" class="btn-limpar" onclick="limparTudo()" style="display: none;">Limpar lista</button>
+                    </div>
+
+                    <div class="lista-equipamentos" id="lista-equipamentos">
+                        <p class="mensagem-vazia">Nenhum equipamento cadastrado ainda. Adicione um ao lado para ver o ranking.</p>
+                    </div>
                 </div>
             </section>
-
         </div>
     </main>
 
     <footer class="rodape">
-        <div class="container">
-            <p>Projeto de Extensão - Engenharia de Computação | PUC-Campinas</p>
-            <p>&copy; 2026 EcoWatt. Desenvolvido para promover o consumo consciente.</p>
+        <div class="container rodape-inner">
+            <div>
+                <strong>EcoWatt</strong> — Projeto de Extensão em Engenharia da Computação
+            </div>
+            <div>
+                PUC-Campinas • Campinas, SP • 2026
+            </div>
         </div>
     </footer>
 
